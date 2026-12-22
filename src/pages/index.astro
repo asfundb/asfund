@@ -953,10 +953,15 @@ import BentoCard from '../components/BentoCard.astro';
 
   /* Responsive — mobile */
   @media (max-width: 809px) {
+    /* Hero fills the screen: headline at the top, case studies /
+       timeline / currently pinned to the bottom. svh = the visible
+       screen with the browser bars showing, so nothing hides under them */
     .hero {
-      height: calc(100vh - 200px);
-      min-height: 520px;
-      padding-top: 80px;
+      height: auto;
+      min-height: 100vh;
+      min-height: 100svh;
+      gap: var(--space-48);
+      padding-top: 88px;
     }
     .hero-jump {
       flex-direction: column;
