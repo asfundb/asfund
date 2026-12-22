@@ -28,8 +28,11 @@ const { index, title, area, href, projectId } = Astro.props;
     transition: opacity 0.3s;
   }
 
-  .index-row:hover .index-title {
-    color: var(--v2-accent);
+  /* Only real hover devices: on touch screens :hover sticks after a tap */
+  @media (hover: hover) {
+    .index-row:hover .index-title {
+      color: var(--v2-accent);
+    }
   }
 
   :global(.index-row.is-active) {
@@ -65,6 +68,13 @@ const { index, title, area, href, projectId } = Astro.props;
   }
 
   @media (max-width: 809px) {
+    .index-row {
+      gap: var(--space-12);
+      padding: var(--space-12) 0;
+    }
+    .index-num {
+      width: 28px;
+    }
     .index-area {
       display: none;
     }

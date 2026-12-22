@@ -223,13 +223,18 @@ import BentoCard from '../components/BentoCard.astro';
             </dl>
           </div>
           <div class="project-media">
-            <div class="media-placeholder media-image"><img width="1872" height="1072" src="/case-studies/onboarding/nafath-verification.webp" alt="NEO account opening: four walkthrough screens with a progress bar and the one-click Nafath identity verification prompt" loading="lazy" /></div>
-            <div class="media-placeholder media-phones">
+            <div class="media-placeholder media-phones media-phones--full">
               <img width="375" height="811" src="/case-studies/onboarding/permission-welcome.webp" alt="NEO welcome screen with a single Start button" loading="lazy" />
               <img width="750" height="1624" src="/case-studies/onboarding/permission-location.webp" alt="Location permission requested only after the customer taps Start" loading="lazy" />
               <img width="374" height="812" src="/case-studies/onboarding/permission-get-started.webp" alt="Get started sheet asking for ID and mobile number" loading="lazy" />
             </div>
-            <div class="media-placeholder media-phones">
+            <div class="media-placeholder media-phones media-phones--full">
+              <img width="375" height="812" src="/case-studies/onboarding/nafath-01.webp" alt="Account opening walkthrough: NEO does it all for you, with the one-click Nafath identity prompt" loading="lazy" />
+              <img width="375" height="812" src="/case-studies/onboarding/nafath-02.webp" alt="Walkthrough: your finances in one place, with a progress bar at the top" loading="lazy" />
+              <img width="375" height="812" src="/case-studies/onboarding/nafath-03.webp" alt="Walkthrough: exclusive offers, with Request Nafath Code" loading="lazy" />
+            </div>
+            <div class="media-placeholder media-phones media-phones--full">
+              <img width="375" height="812" src="/case-studies/onboarding/nafath-04.webp" alt="Walkthrough: cashback and rewards, with Request Nafath Code" loading="lazy" />
               <img width="375" height="812" src="/case-studies/onboarding/error-mobile-mismatch.webp" alt="Mobile number incorrect error with a Re-enter mobile number button" loading="lazy" />
               <img width="375" height="812" src="/case-studies/onboarding/error-national-address.webp" alt="National address required error pointing the customer to Saudi Post to register" loading="lazy" />
             </div>
@@ -942,6 +947,7 @@ import BentoCard from '../components/BentoCard.astro';
     .project-info {
       position: static;
       height: auto;
+      gap: var(--space-32);
     }
     .about-layout {
       grid-template-columns: 1fr;
@@ -1035,6 +1041,25 @@ import BentoCard from '../components/BentoCard.astro';
 
     .project-media::-webkit-scrollbar {
       display: none;
+    }
+
+    /* Case-study index: room between the header line and the list,
+       and a shorter gap before project 01 */
+    #sticky-rule {
+      padding-bottom: var(--space-16);
+      gap: var(--space-16);
+    }
+
+    #sticky-rule-middle {
+      display: none;
+    }
+
+    .index {
+      border-top: 1px solid var(--v2-line);
+    }
+
+    .spacer {
+      height: var(--space-48);
     }
 
     /* Sticky title bar spans the full screen so the edge-to-edge
