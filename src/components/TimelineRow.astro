@@ -85,21 +85,29 @@ const { years, role, company, description, result } = Astro.props;
     50% { opacity: 0.4; }
   }
 
+  /* Tablet & mobile: stack dates → role → description → result chip */
   @media (max-width: 1024px) {
     .timeline-row {
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: var(--space-12);
     }
-    .timeline-years {
-      width: 100%;
-    }
+    .timeline-years,
     .timeline-role {
       width: 100%;
     }
     .timeline-desc {
+      flex: none;
       width: 100%;
+      max-width: 640px;
+      margin: 0;
     }
     .timeline-chip-col {
       width: auto;
+      justify-content: flex-start;
+      margin-top: var(--space-4);
+    }
+    .timeline-chip {
+      white-space: normal;
     }
   }
 </style>
