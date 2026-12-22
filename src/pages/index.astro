@@ -6,6 +6,10 @@ import SectionRule from '../components/SectionRule.astro';
 import IndexRow from '../components/IndexRow.astro';
 import TimelineRow from '../components/TimelineRow.astro';
 import BentoCard from '../components/BentoCard.astro';
+
+// Cards case study (05) is hidden for now — set to true to bring it back.
+const SHOW_CARDS = false;
+const num = (n: number) => String(SHOW_CARDS || n < 5 ? n : n - 1).padStart(2, '0');
 ---
 <Layout>
   <Header />
@@ -41,16 +45,16 @@ import BentoCard from '../components/BentoCard.astro';
         <div class="section-rule text-micro" id="sticky-rule">
           <span id="sticky-rule-left">01 — Case studies</span>
           <span class="text-muted" id="sticky-rule-middle">NEO · Saudi National Bank</span>
-          <span class="text-muted" id="sticky-rule-right">7 projects</span>
+          <span class="text-muted" id="sticky-rule-right">{SHOW_CARDS ? 7 : 6} projects</span>
         </div>
         <div class="index" id="project-index">
           <IndexRow index="01" title="NEO Open Banking" area="Open Banking · Product ownership" href="#project-1" projectId="project-1" />
           <IndexRow index="02" title="Full App Redesign" area="Live journeys" href="#project-2" projectId="project-2" />
           <IndexRow index="03" title="Rethinking eKYC onboarding" area="Onboarding · eKYC" href="#project-3" projectId="project-3" />
           <IndexRow index="04" title="NEO Gold: buying gold by the gram" area="Wealth · Gold" href="#project-4" projectId="project-4" />
-          <IndexRow index="05" title="Card ordering without dead ends" area="Cards · Wearables" href="#project-5" projectId="project-5" />
-          <IndexRow index="06" title="POS & SoftPOS merchant journey" area="Merchants · POS" href="#project-6" projectId="project-6" />
-          <IndexRow index="07" title="NEO web application" area="Web · Onboarding & transfers" href="#project-7" projectId="project-7" />
+          {SHOW_CARDS && <IndexRow index="05" title="Card ordering without dead ends" area="Cards · Wearables" href="#project-5" projectId="project-5" />}
+          <IndexRow index={num(6)} title="POS & SoftPOS merchant journey" area="Merchants · POS" href="#project-6" projectId="project-6" />
+          <IndexRow index={num(7)} title="NEO web application" area="Web · Onboarding & transfers" href="#project-7" projectId="project-7" />
         </div>
       </div>
 
@@ -338,7 +342,8 @@ import BentoCard from '../components/BentoCard.astro';
         </div>
       </article>
 
-      <!-- Project 05 — Cards -->
+      <!-- Project 05 — Cards (hidden while SHOW_CARDS is false) -->
+      {SHOW_CARDS && (
       <article id="project-5" class="project">
         <div class="project-meta-bar">
           <span class="text-micro text-muted">05</span>
@@ -373,11 +378,12 @@ import BentoCard from '../components/BentoCard.astro';
           </div>
         </div>
       </article>
+      )}
 
       <!-- Project 06 — POS -->
       <article id="project-6" class="project">
         <div class="project-meta-bar">
-          <span class="text-micro text-muted">06</span>
+          <span class="text-micro text-muted">{num(6)}</span>
           <span class="text-micro text-muted project-meta-right">Merchants · <strong>POS & SoftPOS merchant journey</strong></span>
         </div>
         <div class="project-grid">
@@ -434,7 +440,7 @@ import BentoCard from '../components/BentoCard.astro';
       <!-- Project 07 — Design system -->
       <article id="project-7" class="project">
         <div class="project-meta-bar">
-          <span class="text-micro text-muted">07</span>
+          <span class="text-micro text-muted">{num(7)}</span>
           <span class="text-micro text-muted project-meta-right">Web · <strong>NEO web application</strong></span>
         </div>
         <div class="project-grid">
