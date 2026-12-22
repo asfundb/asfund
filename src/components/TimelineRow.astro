@@ -1,0 +1,105 @@
+---
+interface Props {
+  years: string;
+  role: string;
+  company: string;
+  description: string;
+  result?: string;
+}
+const { years, role, company, description, result } = Astro.props;
+---
+<div class="timeline-row">
+  <span class="timeline-years text-small text-muted">{years}</span>
+  <div class="timeline-role">
+    <span class="text-body-strong" set:html={role} />
+    <span class="text-small text-muted" set:html={company} />
+  </div>
+  <p class="timeline-desc text-small" set:html={description} />
+  <div class="timeline-chip-col">
+    {result && (
+      <span class="timeline-chip">
+        <span class="dot" />
+        <span class="text-small-strong" set:html={result} />
+      </span>
+    )}
+  </div>
+</div>
+
+<style>
+  .timeline-row {
+    display: flex;
+    gap: var(--space-24);
+    align-items: flex-start;
+    padding: var(--space-24) 0;
+    border-top: 1px solid var(--v2-line);
+  }
+
+  .timeline-years {
+    width: 200px;
+    flex-shrink: 0;
+  }
+
+  .timeline-role {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    width: 380px;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .timeline-desc {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .timeline-chip-col {
+    width: 240px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .timeline-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-8) var(--space-16);
+    background: var(--v2-card);
+    border-radius: var(--radius-pill);
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--v2-accent);
+    flex-shrink: 0;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  @media (max-width: 1024px) {
+    .timeline-row {
+      flex-wrap: wrap;
+    }
+    .timeline-years {
+      width: 100%;
+    }
+    .timeline-role {
+      width: 100%;
+    }
+    .timeline-desc {
+      width: 100%;
+    }
+    .timeline-chip-col {
+      width: auto;
+    }
+  }
+</style>

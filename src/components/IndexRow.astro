@@ -1,0 +1,72 @@
+---
+interface Props {
+  index: string;
+  title: string;
+  area: string;
+  href?: string;
+  projectId?: string;
+}
+const { index, title, area, href, projectId } = Astro.props;
+---
+<a class="index-row" href={href} data-index-for={projectId}>
+  <span class="index-num text-micro text-muted">{index}</span>
+  <span class="index-title text-body-strong">{title}</span>
+  <span class="index-area text-small text-muted">{area}</span>
+  <span class="index-arrow text-body">↓</span>
+</a>
+
+<style>
+  .index-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-24);
+    width: 100%;
+    border-bottom: 1px solid var(--v2-line);
+    cursor: pointer;
+    text-decoration: none;
+    padding: 2px 0;
+    transition: opacity 0.3s;
+  }
+
+  .index-row:hover .index-title {
+    color: var(--v2-accent);
+  }
+
+  :global(.index-row.is-active) {
+    opacity: 1 !important;
+  }
+
+  :global(.index-row.is-active) .index-title {
+    color: var(--v2-text);
+  }
+
+  :global(.index-row.is-dimmed) {
+    opacity: 0.35;
+  }
+
+  .index-num {
+    width: 48px;
+    flex-shrink: 0;
+  }
+
+  .index-title {
+    flex: 1;
+    min-width: 0;
+    transition: color 0.2s, opacity 0.3s;
+  }
+
+  .index-area {
+    width: 280px;
+    flex-shrink: 0;
+  }
+
+  .index-arrow {
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 809px) {
+    .index-area {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,395 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import SectionRule from '../../components/SectionRule.astro';
+---
+<Layout title="Rethinking eKYC onboarding — Asfund Bagha">
+  <Header />
+
+  <main class="page">
+    <!-- Intro -->
+    <section class="intro">
+      <a href="/" class="back-link text-small">← Back</a>
+      <span class="text-micro text-muted">01 · Onboarding · eKYC</span>
+      <h1 class="text-statement">Rethinking eKYC onboarding</h1>
+      <p class="summary text-body">
+        NEO's eKYC journey relied on a lot of native platform overlays that had been stapled on over time, resulting in overlapping identity checks, early permission prompts and an error-first experience. I redesigned the full onboarding flow to let the user complete what they started.
+      </p>
+      <div class="meta-grid">
+        <div class="meta-col">
+          <span class="text-micro text-muted">Role</span>
+          <span class="text-small">Lead product designer</span>
+        </div>
+        <div class="meta-col">
+          <span class="text-micro text-muted">Team</span>
+          <span class="text-small">[Product, BA, engineering, compliance]</span>
+        </div>
+        <div class="meta-col">
+          <span class="text-micro text-muted">Timeline</span>
+          <span class="text-small">[Year]</span>
+        </div>
+        <div class="meta-col">
+          <span class="text-micro text-muted">Platform</span>
+          <span class="text-small">iOS & Android · English / Arabic</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hero Media -->
+    <section class="hero-media">
+      <div class="media-placeholder">
+        <span class="text-micro text-muted">Onboarding screens</span>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section class="story">
+      <div class="text-block">
+        <SectionRule left="01 · Problem" />
+        <h2 class="text-title">Too much friction before an account even existed.</h2>
+        <p class="text-body text-muted">
+          Removal of early permissions and identity overlaps as a customer-led design strategy, capturing live error reporting data and correlating it with the customer journey with no prior research.
+        </p>
+      </div>
+      <div class="text-block">
+        <SectionRule left="02 · Approach" />
+        <h2 class="text-title">Audit, map, redesign — then align with compliance.</h2>
+        <p class="text-body text-muted">
+          A step-by-step redesign of the onboarding process, restructuring flow steps into self-contained stages, and ensuring every error had a recovery path that re-entered the journey with no way forward.
+        </p>
+      </div>
+    </section>
+
+    <!-- Approach Steps -->
+    <section class="approach">
+      <SectionRule left="03 · Approach" />
+      <div class="steps">
+        <div class="step-card">
+          <span class="text-micro text-muted">Step 01</span>
+          <h3 class="text-body-strong">Permissions at the moment of use</h3>
+          <p class="text-small text-muted">
+            Camera and location prompts appear when they are contextually relevant to the customer, not before the customer has any use for them.
+          </p>
+        </div>
+        <div class="step-card">
+          <span class="text-micro text-muted">Step 02</span>
+          <h3 class="text-body-strong">A clear sense of progress</h3>
+          <p class="text-small text-muted">
+            A clear indicator showing how far the customer was along their application, so customers knew where they were and how far they still had to go.
+          </p>
+        </div>
+        <div class="step-card">
+          <span class="text-micro text-muted">Step 03</span>
+          <h3 class="text-body-strong">Every error has a way forward</h3>
+          <p class="text-small text-muted">
+            Each failure state offers explicit next-step buttons that re-enter the journey, link to chat or redirect to the branch if applicable — there are no dead ends.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Decisions -->
+    <section class="decisions">
+      <SectionRule left="04 · Key decisions" />
+      <div class="decision">
+        <div class="decision-text">
+          <h3 class="text-title">Permissions at the moment of use</h3>
+          <p class="text-body text-muted">
+            Camera and location prompts appear when they are contextually relevant to the customer, not before the customer has any use for them.
+          </p>
+        </div>
+        <div class="decision-media">
+          <span class="text-micro text-muted">Permission prompt redesign</span>
+        </div>
+      </div>
+      <div class="decision">
+        <div class="decision-text">
+          <h3 class="text-title">A clear sense of progress</h3>
+          <p class="text-body text-muted">
+            A clear indicator showing how far the customer was along their application, so customers knew where they were.
+          </p>
+        </div>
+        <div class="decision-media">
+          <span class="text-micro text-muted">Progress indicator screens</span>
+        </div>
+      </div>
+      <div class="decision">
+        <div class="decision-text">
+          <h3 class="text-title">Every error has a way forward</h3>
+          <p class="text-body text-muted">
+            Each failure state offers explicit next-step buttons that re-enter the journey, link to chat or redirect to the branch if applicable.
+          </p>
+        </div>
+        <div class="decision-media">
+          <span class="text-micro text-muted">Error recovery screens</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Outcome -->
+    <section class="outcome">
+      <SectionRule left="05 · Outcome" />
+      <div class="metrics">
+        <div class="metric-card">
+          <span class="metric-value text-statement">7</span>
+          <span class="text-small text-muted">Friction points removed from the onboarding journey</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-value text-statement">4</span>
+          <span class="text-small text-muted">Onboarding types redesigned: Retail, Child, Minor, Expat</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-value text-statement">[00%]</span>
+          <span class="text-small text-muted">Reduction in onboarding drop-off (placeholder metric)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reflection -->
+    <section class="reflection">
+      <SectionRule left="06 · Reflection" />
+      <p class="text-body reflection-text">
+        [One or two sentences on what you learned, or what you would do differently next time.]
+      </p>
+    </section>
+
+    <!-- Next -->
+    <section class="next-section">
+      <SectionRule left="Next case study" middle="" right="" />
+      <a href="#" class="next-link">
+        <div class="next-text">
+          <span class="text-micro text-muted">02 · Enhancements</span>
+          <span class="text-title">UX/UI enhancements across NEO</span>
+        </div>
+        <span class="next-arrow">→</span>
+      </a>
+      <footer class="footer text-small text-muted">
+        <span>© 2026 Asfund Bagha</span>
+        <span>
+          <a href="mailto:hello@asfund.io">Mail</a> ·
+          <a href="https://linkedin.com/in/asfundbagha" target="_blank" rel="noopener">LinkedIn</a> ·
+          <a href="/Asfund-Bagha-CV.pdf" target="_blank" rel="noopener">CV</a>
+        </span>
+      </footer>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .intro {
+    padding-top: var(--space-128);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+  }
+
+  .back-link {
+    text-decoration: none;
+  }
+
+  .back-link:hover {
+    color: var(--v2-accent);
+  }
+
+  .summary {
+    max-width: 720px;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-24);
+    padding-top: var(--space-24);
+    border-top: 1px solid var(--v2-line);
+  }
+
+  .meta-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding-top: var(--space-12);
+  }
+
+  .hero-media {
+    padding: 64px 0;
+  }
+
+  .media-placeholder {
+    width: 100%;
+    height: 720px;
+    background: var(--v2-surface);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .story {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .text-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    padding-bottom: var(--space-48);
+  }
+
+  .text-block h2 {
+    max-width: 720px;
+    margin-top: var(--space-16);
+  }
+
+  .text-block p {
+    max-width: 720px;
+  }
+
+  .approach {
+    padding-bottom: var(--space-48);
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-16);
+    margin-top: var(--space-24);
+  }
+
+  .step-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    padding: var(--space-24);
+    background: var(--v2-card);
+    border-radius: var(--radius-lg);
+  }
+
+  .decisions {
+    padding-bottom: var(--space-48);
+  }
+
+  .decision {
+    display: flex;
+    gap: var(--space-48);
+    padding: var(--space-48) 0;
+    border-top: 1px solid var(--v2-line);
+  }
+
+  .decision-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+  }
+
+  .decision-media {
+    width: 520px;
+    height: 400px;
+    flex-shrink: 0;
+    background: var(--v2-surface);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .outcome {
+    padding: var(--space-48) 0;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-16);
+    margin-top: var(--space-24);
+  }
+
+  .metric-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    padding: var(--space-24);
+    border: 1px solid var(--v2-line);
+    border-radius: var(--radius-lg);
+  }
+
+  .metric-value {
+    font-size: 48px;
+  }
+
+  .reflection {
+    padding: var(--space-48) 0;
+  }
+
+  .reflection-text {
+    max-width: 960px;
+    margin-top: var(--space-24);
+  }
+
+  .next-section {
+    padding: var(--space-48) 0;
+  }
+
+  .next-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-24) 0;
+    text-decoration: none;
+  }
+
+  .next-link:hover {
+    color: var(--v2-accent);
+  }
+
+  .next-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .next-arrow {
+    font-size: 48px;
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    padding-top: var(--space-24);
+    border-top: 1px solid var(--v2-line);
+  }
+
+  .footer a {
+    text-decoration: none;
+  }
+
+  .footer a:hover {
+    color: var(--v2-accent);
+  }
+
+  @media (max-width: 1024px) {
+    .meta-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .steps {
+      grid-template-columns: 1fr;
+    }
+    .decision {
+      flex-direction: column;
+    }
+    .decision-media {
+      width: 100%;
+      height: 300px;
+    }
+    .metrics {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .media-placeholder {
+      height: 360px;
+    }
+  }
+</style>

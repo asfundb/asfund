@@ -1,0 +1,46 @@
+---
+interface Props {
+  label: string;
+  body: string;
+  showDot?: boolean;
+}
+const { label, body, showDot = false } = Astro.props;
+---
+<div class="bento-card">
+  <span class="bento-label text-micro text-muted">
+    {showDot && <span class="dot" />}
+    {label}
+  </span>
+  <p class="text-body">{body}</p>
+</div>
+
+<style>
+  .bento-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    padding: var(--space-24);
+    background: var(--v2-card);
+    border-radius: var(--radius-lg);
+  }
+
+  .bento-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--v2-accent);
+    flex-shrink: 0;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+</style>

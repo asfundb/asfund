@@ -1,0 +1,30 @@
+---
+interface Props {
+  left: string;
+  middle?: string;
+  right?: string;
+}
+const { left, middle, right } = Astro.props;
+---
+<div class="section-rule text-micro">
+  <span>{left}</span>
+  {middle && <span class="text-muted">{middle}</span>}
+  {right && <span class="text-muted">{right}</span>}
+</div>
+
+<style>
+  .section-rule {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+    padding-top: var(--space-12);
+    border-top: 1px solid var(--v2-line);
+  }
+
+  @media (max-width: 768px) {
+    .section-rule span:nth-child(2) {
+      display: none;
+    }
+  }
+</style>

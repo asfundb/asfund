@@ -1,11 +1,981 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Header from '../components/Header.astro';
+import Chip from '../components/Chip.astro';
+import SectionRule from '../components/SectionRule.astro';
+import IndexRow from '../components/IndexRow.astro';
+import TimelineRow from '../components/TimelineRow.astro';
+import BentoCard from '../components/BentoCard.astro';
 ---
-
 <Layout>
-	<Welcome />
+  <Header />
+
+  <main class="page">
+    <!-- Hero (sticky z1) -->
+    <section class="hero">
+      <h1 class="text-hero hero-headline">
+        Lead Product Designer and Product Owner at NEO&nbsp;/&nbsp;Saudi National Bank, turning complex, regulated banking into journeys people can actually finish.
+      </h1>
+      <div class="hero-bottom">
+        <div class="hero-jump">
+          <a href="#work" class="jump-link">
+            <span class="text-micro text-muted">Case studies</span>
+            <span class="text-small">NEO · SNB, 2025 — Now</span>
+          </a>
+          <a href="#timeline" class="jump-link">
+            <span class="text-micro text-muted">Timeline</span>
+            <span class="text-small">UK, KSA, UAE, 2018 — 2025</span>
+          </a>
+        </div>
+        <div class="hero-currently">
+          <BentoCard label="Currently" body="Owning NEO Open Banking — going live with Lean and Tarabut." showDot />
+        </div>
+      </div>
+    </section>
+
+    <!-- Work wrapper (sticky z2, slides over hero) -->
+    <section id="work" class="work">
+
+      <!-- Project index (sticky below header) -->
+      <div class="index-sticky" id="index-sticky">
+        <div class="section-rule text-micro" id="sticky-rule">
+          <span id="sticky-rule-left">01 — Case studies</span>
+          <span class="text-muted" id="sticky-rule-middle">NEO · Saudi National Bank</span>
+          <span class="text-muted" id="sticky-rule-right">7 projects</span>
+        </div>
+        <div class="index" id="project-index">
+          <IndexRow index="01" title="NEO Open Banking" area="Open Banking · Product ownership" href="#project-1" projectId="project-1" />
+          <IndexRow index="02" title="Full App Redesign" area="Live journeys" href="#project-2" projectId="project-2" />
+          <IndexRow index="03" title="Rethinking eKYC onboarding" area="Onboarding · eKYC" href="#project-3" projectId="project-3" />
+          <IndexRow index="04" title="NEO Gold: buying gold by the gram" area="Wealth · Gold" href="#project-4" projectId="project-4" />
+          <IndexRow index="05" title="Card ordering without dead ends" area="Cards · Wearables" href="#project-5" projectId="project-5" />
+          <IndexRow index="06" title="POS & SoftPOS merchant journey" area="Merchants · POS" href="#project-6" projectId="project-6" />
+          <IndexRow index="07" title="Design system & desktop web" area="Design system · Web" href="#project-7" projectId="project-7" />
+        </div>
+      </div>
+
+      <div class="spacer" />
+
+      <!-- Project 01 — Open Banking -->
+      <article id="project-1" class="project">
+        <div class="project-meta-bar">
+          <span class="text-micro text-muted">01</span>
+          <span class="text-micro text-muted project-meta-right">Open Banking · <strong>NEO Open Banking</strong></span>
+        </div>
+        <div class="project-grid">
+          <div class="project-info">
+            <div class="project-info-top">
+              <h3 class="text-title">NEO Open Banking</h3>
+              <p class="text-description">Product owner for NEO's SAMA Open Banking (AIS/PIS) programme: gap analysis, API mapping, BSD sign-off, the SAMA activation plan, and go-live with Lean and Tarabut.</p>
+            </div>
+            <dl class="project-dl">
+              <div class="dl-row">
+                <dt class="text-meta text-muted">Role</dt>
+                <dd class="text-meta">Product owner</dd>
+              </div>
+              <div class="dl-row">
+                <dt class="text-meta text-muted">Focus</dt>
+                <dd class="text-meta">Regulation, API mapping, consent UX</dd>
+              </div>
+              <div class="dl-row">
+                <dt class="text-meta text-muted">Platform</dt>
+                <dd class="text-meta">App · APIs · web portal</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="project-media">
+            <div class="media-placeholder media-phones media-phones--full">
+              <img src="/case-studies/open-banking/manage-02-hub.png" alt="Open Banking hub: connected accounts, and connected AIS and PIS services" loading="lazy" />
+              <img src="/case-studies/open-banking/manage-03-payment-services-current.png" alt="Payment services: a current Drahim connection powered by Tarabut, with shared accounts and dates" loading="lazy" />
+              <img src="/case-studies/open-banking/manage-04-payment-services-history.png" alt="Payment services history showing finished and cancelled connections" loading="lazy" />
+            </div>
+            <div class="media-placeholder media-phones media-phones--full">
+              <img src="/case-studies/open-banking/manage-05-filters.png" alt="Filters for connections: sort, account, provider, consent type, status and date" loading="lazy" />
+              <img src="/case-studies/open-banking/manage-06-connection-details.png" alt="Connection details for Drahim: provider, consent ID, shared data, products and cards, and Revoke Consent" loading="lazy" />
+              <img src="/case-studies/open-banking/manage-07-connection-data-shared.png" alt="Connection details with each shared data category explained" loading="lazy" />
+            </div>
+            <div class="media-placeholder media-phones media-phones--full">
+              <img src="/case-studies/open-banking/manage-08-disconnect.png" alt="Disconnect service confirmation with Keep My Service Connected and Confirm and Disconnect" loading="lazy" />
+              <img src="/case-studies/open-banking/manage-09-disconnect-expanded.png" alt="Disconnect confirmation expanded to explain what stops being shared and that you can reconnect anytime" loading="lazy" />
+              <img src="/case-studies/open-banking/manage-10-disconnect-success.png" alt="Service disconnected successfully, with a prompt to let Drahim know" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 02 — Full App Redesign -->
+      <article id="project-2" class="project">
+        <div class="project-meta-bar">
+          <span class="text-micro text-muted">02</span>
+          <span class="text-micro text-muted project-meta-right">Enhancements · <strong>Full App Redesign</strong></span>
+        </div>
+        <div class="project-grid">
+          <div class="project-info">
+            <div class="project-info-top">
+              <h3 class="text-title">Full App Redesign</h3>
+              <p class="text-description">A rolling programme of fixes to NEO's live journeys: error messages without system jargon, card types customers can tell apart, and pending states that no longer look like failures.</p>
+            </div>
+            <dl class="project-dl">
+              <div class="dl-row">
+                <dt class="text-meta text-muted">Role</dt>
+                <dd class="text-meta">Lead designer</dd>
+              </div>
+              <div class="dl-row">
+                <dt class="text-meta text-muted">Focus</dt>
+                <dd class="text-meta">Audit, design, bilingual copy, specs</dd>
+              </div>
+              <div class="dl-row">
+                <dt class="text-meta text-muted">Platform</dt>
+                <dd class="text-meta">iOS & Android · English / Arabic</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="project-media">
+            <div class="media-placeholder media-compare">
+              <figure>
+                <img src="/case-studies/redesign/01-home-before.png" alt="Home, before: Old Backbase home screen" loading="lazy" />
+                <figcaption class="text-micro text-muted">Before · Backbase</figcaption>
+              </figure>
+              <figure>
+                <img src="/case-studies/redesign/01-home-after.png" alt="Home, after: Redesigned home: balance card, quick actions and widgets" loading="lazy" />
+                <figcaption class="text-micro">After · Home</figcaption>
+              </figure>
+            </div>
+            <div class="media-placeholder media-compare">
+              <figure>
+                <img src="/case-studies/redesign/02-add-money-before.png" alt="Add money, before: Old full-screen Add money to your account page" loading="lazy" />
+                <figcaption class="text-micro text-muted">Before · Backbase</figcaption>
+              </figure>
+              <figure>
+                <img src="/case-studies/redesign/02-add-money-after.png" alt="Add money, after: Redesigned Add money as a bottom sheet over home" loading="lazy" />
+                <figcaption class="text-micro">After · Add money</figcaption>
+              </figure>
+            </div>
+            <div class="media-placeholder media-compare">
+              <figure>
+                <img src="/case-studies/redesign/03-exchange-before.png" alt="Exchange, before: Old Buy EUR transfer screen" loading="lazy" />
+                <figcaption class="text-micro text-muted">Before · Backbase</figcaption>
+              </figure>
+              <figure>
+                <img src="/case-studies/redesign/03-exchange-after.png" alt="Exchange, after: Redesigned Exchange with live rate and refresh timer" loading="lazy" />
+                <figcaption class="text-micro">After · Exchange</figcaption>
+              </figure>
+            </div>
+            <div class="media-placeholder media-compare">
+              <figure>
+                <img src="/case-studies/redesign/04-insights-before.png" alt="Insights, before: Old Personal insights screen" loading="lazy" />
+                <figcaption class="text-micro text-muted">Before · Backbase</figcaption>
+              </figure>
+              <figure>
+                <img src="/case-studies/redesign/04-insights-after.png" alt="Insights, after: Redesigned Insights with spending ring and categories" loading="lazy" />
+                <figcaption class="text-micro">After · Insights</figcaption>
+              </figure>
+            </div>
+            <div class="media-placeholder media-compare">
+              <figure>
+                <img src="/case-studies/redesign/05-transfers-before.png" alt="Transfers, before: Old Transfers list" loading="lazy" />
+                <figcaption class="text-micro text-muted">Before · Backbase</figcaption>
+              </figure>
+              <figure>
+                <img src="/case-studies/redesign/05-transfers-after.png" alt="Transfers, after: Redesigned Transfers with favourite beneficiaries and grouped options" loading="lazy" />
+                <figcaption class="text-micro">After · Transfers</figcaption>
+              </figure>
+            </div>
+            <div class="media-placeholder media-compare">
+              <figure>
+                <img src="/case-studies/redesign/06-support-before.png" alt="Support, before: Old Support sheet" loading="lazy" />
+                <figcaption class="text-micro text-muted">Before · Backbase</figcaption>
+              </figure>
+              <figure>
+                <img src="/case-studies/redesign/06-support-after.png" alt="Support, after: Redesigned Support with FAQs, contact and legal sections" loading="lazy" />
+                <figcaption class="text-micro">After · Support</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 03 — Onboarding -->
+      <article id="project-3" class="project">
+        <div class="project-meta-bar">
+          <span class="text-micro text-muted">03</span>
+          <span class="text-micro text-muted project-meta-right">Onboarding · <strong>Rethinking eKYC onboarding</strong></span>
+        </div>
+        <div class="project-grid">
+          <div class="project-info">
+            <div class="project-info-top">
+              <h3 class="text-title">Rethinking eKYC onboarding</h3>
+              <p class="text-description">A CX audit of NEO's eKYC journey found seven friction points — early permission prompts, overlapping identity checks, no sense of progress and dead-end errors. I redesigned Retail, Child, Minor and Expat onboarding in line with SAMA Regulations.</p>
+            </div>
+            <dl class="project-dl">
+              <div class="dl-row">
+                <dt class="text-meta text-muted">Role</dt>
+                <dd class="text-meta">Lead designer</dd>
+              </div>
+              <div class="dl-row">
+                <dt class="text-meta text-muted">Focus</dt>
+                <dd class="text-meta">CX audit, journey mapping, redesign</dd>
+              </div>
+              <div class="dl-row">
+                <dt class="text-meta text-muted">Platform</dt>
+                <dd class="text-meta">iOS & Android · English / Arabic</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="project-media">
+            <div class="media-placeholder media-image"><img src="/case-studies/onboarding/nafath-verification.png" alt="NEO account opening: four walkthrough screens with a progress bar and the one-click Nafath identity verification prompt" loading="lazy" /></div>
+            <div class="media-placeholder media-phones">
+              <img src="/case-studies/onboarding/permission-welcome.png" alt="NEO welcome screen with a single Start button" loading="lazy" />
+              <img src="/case-studies/onboarding/permission-location.png" alt="Location permission requested only after the customer taps Start" loading="lazy" />
+              <img src="/case-studies/onboarding/permission-get-started.png" alt="Get started sheet asking for ID and mobile number" loading="lazy" />
+            </div>
+            <div class="media-placeholder media-phones">
+              <img src="/case-studies/onboarding/error-mobile-mismatch.png" alt="Mobile number incorrect error with a Re-enter mobile number button" loading="lazy" />
+              <img src="/case-studies/onboarding/error-national-address.png" alt="National address required error pointing the customer to Saudi Post to register" loading="lazy" />
+            </div>
+            <div class="media-placeholder media-image"><img src="/case-studies/onboarding/app-language.png" alt="App language picker: list, no-results search, restart confirmation and selected Arabic" loading="lazy" /></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 04 — Gold -->
+      <article id="project-4" class="project">
+        <div class="project-meta-bar">
+          <span class="text-micro text-muted">04</span>
+          <span class="text-micro text-muted project-meta-right">Wealth · <strong>NEO Gold: buying gold by the gram</strong></span>
+        </div>
+        <div class="project-grid">
+          <div class="project-info">
+            <div class="project-info-top">
+              <h3 class="text-title">NEO Gold: buying gold by the gram</h3>
+              <p class="text-description">A gold account with a live 24K price, per-karat buy and sell rates and a stepper that enforces 100 g multiples — designed around SAMA and Shariah disclosure rules.</p>
+            </div>
+            <dl class="project-dl">
+              <div class="dl-row">
+                <dt class="text-meta text-muted">Role</dt>
+                <dd class="text-meta">Lead designer</dd>
+              </div>
+              <div class="dl-row">
+                <dt class="text-meta text-muted">Focus</dt>
+                <dd class="text-meta">Market data UI, trading controls, edge states</dd>
+              </div>
+              <div class="dl-row">
+                <dt class="text-meta text-muted">Platform</dt>
+                <dd class="text-meta">iOS & Android</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="project-media">
+            <div class="media-placeholder media-phones media-phones--full">
+              <img src="/case-studies/gold/reg-01-current-account.png" alt="Home screen with the current account balance and widgets" loading="lazy" />
+              <img src="/case-studies/gold/reg-02-homepage.png" alt="Home screen with a New account card" loading="lazy" />
+              <img src="/case-studies/gold/reg-03-investment-accounts.png" alt="Investment accounts: savings, call and gold accounts" loading="lazy" />
+            </div>
+            <div class="media-placeholder media-phones media-phones--full">
+              <img src="/case-studies/gold/reg-04-gold-account-info.png" alt="Gold account info: key features and who it suits, with Apply" loading="lazy" />
+              <img src="/case-studies/gold/reg-05-create-gold-account.png" alt="Create gold account: linked account, IBAN, purpose and nickname" loading="lazy" />
+              <img src="/case-studies/gold/reg-06-otp.png" alt="Verification code entry while creating the gold account" loading="lazy" />
+            </div>
+            <div class="media-placeholder media-phones media-phones--full">
+              <img src="/case-studies/gold/reg-07-otp-filled.png" alt="Verification code auto-filled from SMS" loading="lazy" />
+              <img src="/case-studies/gold/reg-08-ivr-call.png" alt="IVR fallback: you will receive a call to authenticate" loading="lazy" />
+              <img src="/case-studies/gold/reg-09-success.png" alt="You're in: gold account opened, with account details" loading="lazy" />
+            </div>
+            <div class="media-placeholder media-phones media-phones--full">
+              <img src="/case-studies/gold/buy-01-home.png" alt="Home screen before buying gold" loading="lazy" />
+              <img src="/case-studies/gold/buy-02-gold-account.png" alt="Gold account: grams held, live 24K price chart and transactions" loading="lazy" />
+              <img src="/case-studies/gold/buy-03-buy-empty.png" alt="Buy gold: amount entry with live rate and refresh timer" loading="lazy" />
+            </div>
+            <div class="media-placeholder media-phones media-phones--full">
+              <img src="/case-studies/gold/buy-04-buy-amount.png" alt="Buy gold: 10 g entered, total including VAT" loading="lazy" />
+              <img src="/case-studies/gold/buy-05-review.png" alt="Order review for the gold purchase" loading="lazy" />
+              <img src="/case-studies/gold/buy-06-otp.png" alt="Verification code to confirm the purchase" loading="lazy" />
+            </div>
+            <div class="media-placeholder media-phones media-phones--full">
+              <img src="/case-studies/gold/buy-07-otp-filled.png" alt="Verification code filled in" loading="lazy" />
+              <img src="/case-studies/gold/buy-08-verifying.png" alt="Verifying the purchase" loading="lazy" />
+              <img src="/case-studies/gold/buy-09-success.png" alt="Gold purchase successful" loading="lazy" />
+            </div>
+            <div class="media-placeholder media-phones media-phones--full">
+              <img src="/case-studies/gold/sell-01-method.png" alt="Sell gold: choose deposit to linked account, collect from branch or delivery" loading="lazy" />
+              <img src="/case-studies/gold/sell-02-empty.png" alt="Sell gold to linked account: amount entry" loading="lazy" />
+              <img src="/case-studies/gold/sell-03-amount.png" alt="Sell gold: 10 g entered with the amount you'll receive" loading="lazy" />
+            </div>
+            <div class="media-placeholder media-phones media-phones--full">
+              <img src="/case-studies/gold/sell-04-review.png" alt="Order review for the gold sale" loading="lazy" />
+              <img src="/case-studies/gold/sell-05-otp.png" alt="Verification code to confirm the sale" loading="lazy" />
+              <img src="/case-studies/gold/sell-06-otp-filled.png" alt="Verification code filled in" loading="lazy" />
+            </div>
+            <div class="media-placeholder media-phones media-phones--full">
+              <img src="/case-studies/gold/sell-07-verifying.png" alt="Verifying the sale" loading="lazy" />
+              <img src="/case-studies/gold/sell-08-success.png" alt="Gold sale successful, deposited to the current account" loading="lazy" />
+            </div>
+            <div class="media-placeholder media-phones media-phones--full">
+              <img src="/case-studies/gold/branch-01-method.png" alt="Sell gold: collect from branch selected" loading="lazy" />
+              <img src="/case-studies/gold/branch-02-amount.png" alt="Select amount in 100 g increments, with fee" loading="lazy" />
+              <img src="/case-studies/gold/branch-03-select-branch.png" alt="Select a branch, with distance and opening hours" loading="lazy" />
+            </div>
+            <div class="media-placeholder media-phones media-phones--full">
+              <img src="/case-studies/gold/branch-04-schedule.png" alt="Schedule a pickup date and time slot" loading="lazy" />
+              <img src="/case-studies/gold/branch-05-overview.png" alt="Pickup overview: amount, fees and branch details" loading="lazy" />
+              <img src="/case-studies/gold/branch-06-confirmed.png" alt="Appointment confirmed, with calendar reminder" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 05 — Cards -->
+      <article id="project-5" class="project">
+        <div class="project-meta-bar">
+          <span class="text-micro text-muted">05</span>
+          <span class="text-micro text-muted project-meta-right">Cards · <strong>Card ordering without dead ends</strong></span>
+        </div>
+        <div class="project-grid">
+          <div class="project-info">
+            <div class="project-info-top">
+              <h3 class="text-title">Card ordering without dead ends</h3>
+              <p class="text-description">Ordering a NEO payment ring end to end — five customer steps, six fulfilment steps — with a national address check that never leaves customers stuck.</p>
+            </div>
+            <dl class="project-dl">
+              <div class="dl-row">
+                <dt class="text-meta text-muted">Role</dt>
+                <dd class="text-meta">Lead designer</dd>
+              </div>
+              <div class="dl-row">
+                <dt class="text-meta text-muted">Focus</dt>
+                <dd class="text-meta">Journey, fulfilment flow, edge states</dd>
+              </div>
+              <div class="dl-row">
+                <dt class="text-meta text-muted">Platform</dt>
+                <dd class="text-meta">iOS & Android</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="project-media">
+            <div class="media-placeholder"><span class="text-micro text-muted">Ring ordering journey</span></div>
+            <div class="media-placeholder"><span class="text-micro text-muted">Fulfilment flow</span></div>
+            <div class="media-placeholder"><span class="text-micro text-muted">Fulfilment flow</span></div>
+            <div class="media-placeholder"><span class="text-micro text-muted">Fulfilment flow</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 06 — POS -->
+      <article id="project-6" class="project">
+        <div class="project-meta-bar">
+          <span class="text-micro text-muted">06</span>
+          <span class="text-micro text-muted project-meta-right">Merchants · <strong>POS & SoftPOS merchant journey</strong></span>
+        </div>
+        <div class="project-grid">
+          <div class="project-info">
+            <div class="project-info-top">
+              <h3 class="text-title">POS & SoftPOS merchant journey</h3>
+              <p class="text-description">Device management for merchants by device or by task, converging on one shared form — plus a CX review of SNB's physical and SoftPOS journey for the eCorp team.</p>
+            </div>
+            <dl class="project-dl">
+              <div class="dl-row">
+                <dt class="text-meta text-muted">Role</dt>
+                <dd class="text-meta">Lead designer</dd>
+              </div>
+              <div class="dl-row">
+                <dt class="text-meta text-muted">Focus</dt>
+                <dd class="text-meta">Navigation, screens, CX review</dd>
+              </div>
+              <div class="dl-row">
+                <dt class="text-meta text-muted">Platform</dt>
+                <dd class="text-meta">Mobile · POS & SoftPOS</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="project-media">
+            <div class="media-placeholder"><span class="text-micro text-muted">POS device management</span></div>
+            <div class="media-placeholder"><span class="text-micro text-muted">SoftPOS screens</span></div>
+            <div class="media-placeholder"><span class="text-micro text-muted">SoftPOS screens</span></div>
+            <div class="media-placeholder"><span class="text-micro text-muted">SoftPOS screens</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 07 — Design system -->
+      <article id="project-7" class="project">
+        <div class="project-meta-bar">
+          <span class="text-micro text-muted">07</span>
+          <span class="text-micro text-muted project-meta-right">Design system · <strong>Design system & desktop web</strong></span>
+        </div>
+        <div class="project-grid">
+          <div class="project-info">
+            <div class="project-info-top">
+              <h3 class="text-title">Design system & desktop web</h3>
+              <p class="text-description">One bilingual source of truth — Rubik, Noto Kufi Arabic and neo- tokens — used to bring the NEO app to desktop web and to adapt the Open Banking developer portal.</p>
+            </div>
+            <dl class="project-dl">
+              <div class="dl-row">
+                <dt class="text-meta text-muted">Role</dt>
+                <dd class="text-meta">Lead designer</dd>
+              </div>
+              <div class="dl-row">
+                <dt class="text-meta text-muted">Focus</dt>
+                <dd class="text-meta">Tokens, type, components, web</dd>
+              </div>
+              <div class="dl-row">
+                <dt class="text-meta text-muted">Platform</dt>
+                <dd class="text-meta">iOS, Android & web</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="project-media">
+            <div class="media-placeholder"><span class="text-micro text-muted">Token system</span></div>
+            <div class="media-placeholder"><span class="text-micro text-muted">Components</span></div>
+            <div class="media-placeholder"><span class="text-micro text-muted">Desktop web</span></div>
+            <div class="media-placeholder"><span class="text-micro text-muted">Desktop web</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Timeline -->
+      <section id="timeline" class="section">
+        <SectionRule left="02 — Timeline" middle="Everything before and around NEO" right="2018 — Now" />
+        <div class="spacer-sm" />
+
+        <TimelineRow
+          years="May 2025 — Now"
+          role="Lead Product Designer / Product Owner"
+          company="Saudi National Bank · NEO"
+          description="Design across the full NEO app and desktop web; launched a paper trading SDK with the Investment squad; own the Open Banking programme."
+          result="See case studies ↑"
+        />
+        <TimelineRow
+          years="Oct 2019 — May 2025"
+          role="Principal Product Consultant"
+          company="Designday Consulting"
+          description="13+ engagements across fintech, EdTech, HRTech and FMCG in the US, UK, KSA and UAE — 6 MVP builds and 3 design systems."
+          result="35% faster time to market"
+        />
+        <TimelineRow
+          years="Jun — Dec 2024"
+          role="Senior Product Consultant"
+          company="Stryber Venture Lab"
+          description="Product definition and research for a Riyadh real estate venture and a KSA luxury chauffeur venture."
+          result="$500k Sanabil funding"
+        />
+        <TimelineRow
+          years="2023 — Feb 2024"
+          role="Senior Product Owner"
+          company="Nestlé MENA via Stryber"
+          description="22+ studies with 20,000 participants across the UAE and KSA, with A/B and smoke testing tools built in Next.js."
+          result="1,000+ Products → 6"
+        />
+        <TimelineRow
+          years="Sep 2023 — Feb 2024"
+          role="Senior UX/UI Designer Consultant"
+          company="Nayla Finance via Stryber"
+          description="Market validation, and a design and development framework for Sanabil-backed fintech MVPs."
+        />
+        <TimelineRow
+          years="Feb — Sep 2023"
+          role="Designer & Front-End Engineer"
+          company="Datadaddy"
+          description="0–1 decentralised auth product: brand, platform, design system and the Next.js front-end MVP."
+          result="MVP launched"
+        />
+        <TimelineRow
+          years="Nov 2022 — May 2023"
+          role="Designer & Front-End Engineer"
+          company="Confirm"
+          description="Real-time UIs and data visualisation in React, Recharts and D3."
+        />
+        <TimelineRow
+          years="Jun — Nov 2022"
+          role="Designer & Front-End Engineer"
+          company="Unitag"
+          description="Launched a QR code web app and mentored a six-person front-end team."
+          result="New product vertical"
+        />
+        <TimelineRow
+          years="Mar 2021 — Jun 2022"
+          role="Product Designer & Front-End Engineer"
+          company="IrisConnect"
+          description="UX/UI redesign of a SaaS platform across web and mobile, with a modular design system."
+        />
+        <TimelineRow
+          years="Feb 2020 — Feb 2021"
+          role="Product Designer & Front-End Engineer"
+          company="NatWest via Greenwich Design"
+          description="Customer app redesign on an accessible, WCAG 2.1 AA design system."
+          result="40% less dev time · +14% CSAT"
+        />
+        <TimelineRow
+          years="Dec 2019 — Feb 2020"
+          role="Designer & Front-End Engineer"
+          company="Shell"
+          description="Internal catalogue and product filtering tool in Vue.js."
+          result="+40% findability"
+        />
+        <TimelineRow
+          years="May — Dec 2019"
+          role="Designer & Front-End Engineer"
+          company="CDL"
+          description="Insurance journeys for Barclays, Tesco Bank and Sainsbury's Bank."
+          result="Drop-out 31% → 22%"
+        />
+        <TimelineRow
+          years="Jul 2018 — Jul 2019"
+          role="Designer & Front-End Engineer"
+          company="Touchtable"
+          description="Responsive web components in React and Redux on a Django REST API."
+        />
+      </section>
+
+      <!-- About -->
+      <section id="about" class="section">
+        <SectionRule left="03 — About" middle="Designer · Product owner · Engineer" right="8+ years" />
+        <div class="about-layout">
+          <div class="about-statement">
+            <h2 class="text-title">Asfund is designing NEO.</h2>
+            <p class="text-body">I design products people trust.</p>
+            <p class="text-body">I think regulated shouldn't mean complicated.</p>
+            <p class="text-body">I build what I design — React, Next.js and design systems.</p>
+            <p class="text-body">I work in English and Arabic, and design for both.</p>
+            <span class="text-micro text-muted">UK · KSA · UAE</span>
+          </div>
+          <div class="about-cards-grid">
+            <BentoCard label="Education" body="BA Linguistics & Islamic Studies, University of Leeds — with a year abroad in Morocco." />
+            <BentoCard label="Languages" body="English (native) and professional Arabic." />
+            <BentoCard label="Toolkit" body="Figma, Storybook, React, Next.js, TypeScript, Tailwind." />
+            <BentoCard label="Giving back" body="English teacher in Fez, and front-end mentor at Tunbridge Wells Grammar School." />
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="section">
+        <SectionRule left="04 — Contact" middle="Design · Product · CX" right="Email · CV · LinkedIn" />
+        <h2 class="text-statement contact-heading">
+          Hiring for design, product or CX? Say hello.
+        </h2>
+        <div class="contact-links">
+          <Chip label="hello@asfund.io" href="mailto:hello@asfund.io" showDot />
+          <Chip label="CV ↗" href="/Asfund-Bagha-CV.pdf" />
+          <Chip label="LinkedIn ↗" href="https://linkedin.com/in/asfundbagha" />
+        </div>
+      </section>
+    </section><!-- end .work -->
+  </main>
+
+  <footer class="site-footer text-small text-muted">
+    <span>&copy; 2026 Asfund Bagha</span>
+    <span class="footer-links">
+      <a href="mailto:hello@asfund.io">Mail</a> ·
+      <a href="https://linkedin.com/in/asfundbagha" target="_blank" rel="noopener">LinkedIn</a> ·
+      <a href="/Asfund-Bagha-CV.pdf" target="_blank" rel="noopener">CV</a>
+    </span>
+  </footer>
 </Layout>
+
+<style>
+  /* Hero — sticky layer 1 */
+  .hero {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    height: calc(100vh - 40px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: 120px;
+    padding-bottom: var(--space-40);
+  }
+
+  .hero-headline {
+    will-change: filter, opacity;
+    transition: filter 0.1s ease-out, opacity 0.1s ease-out;
+  }
+
+  .hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    will-change: filter, opacity;
+    transition: filter 0.1s ease-out, opacity 0.1s ease-out;
+  }
+
+  .hero-jump {
+    display: flex;
+    gap: var(--space-48);
+  }
+
+  .jump-link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    text-decoration: none;
+  }
+
+  .hero-currently {
+    width: 360px;
+    flex-shrink: 0;
+  }
+
+  /* Work wrapper — sticky layer 2, slides over hero */
+  .work {
+    position: relative;
+    z-index: 2;
+    background: var(--v2-bg);
+  }
+
+  .index-sticky {
+    position: sticky;
+    top: 68px;
+    z-index: 60;
+    background: var(--v2-bg);
+    padding-bottom: var(--space-12);
+  }
+
+  #sticky-rule {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+    padding-top: var(--space-12);
+    border-top: 1px solid var(--v2-line);
+  }
+
+  .index {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+  }
+
+  .index.is-collapsed {
+    max-height: 0 !important;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Sticky bar hidden state */
+  .index-sticky.is-hidden {
+    max-height: 0 !important;
+    opacity: 0;
+    overflow: hidden;
+    padding-bottom: 0;
+    pointer-events: none;
+    transition: max-height 0.4s ease, opacity 0.3s ease, padding-bottom 0.4s ease;
+  }
+
+  .spacer {
+    height: var(--space-96);
+  }
+
+  .spacer-sm {
+    height: var(--space-24);
+  }
+
+  /* Project articles */
+  .project {
+    border-top: 1px solid var(--v2-line);
+  }
+
+  .project-meta-bar {
+    position: sticky;
+    top: var(--meta-bar-top, 68px);
+    z-index: 50;
+    display: grid;
+    grid-template-columns: 2.4fr 2.6fr;
+    gap: 64px;
+    padding: var(--space-12) 0;
+    background: var(--v2-bg);
+    border-bottom: 1px solid var(--v2-line);
+  }
+
+  .project-meta-right {
+    text-align: right;
+  }
+
+  .project-meta-right strong {
+    font-weight: 500;
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: 2.4fr 2.6fr;
+    gap: 64px;
+    padding-top: var(--space-32);
+    padding-bottom: var(--space-80);
+  }
+
+  /* Left column — sticky info */
+  .project-info {
+    position: sticky;
+    top: calc(var(--meta-bar-top, 68px) + 48px);
+    height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-self: start;
+  }
+
+  .project-info-top {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+  }
+
+  .project-dl {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dl-row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: var(--space-16);
+    padding: var(--space-12) 0;
+    border-top: 1px solid var(--v2-line);
+  }
+
+  .dl-row dt,
+  .dl-row dd {
+    margin: 0;
+  }
+
+  /* Right column — scrollable media */
+  .project-media {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+  }
+
+  .media-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 520px;
+    background: var(--v2-surface);
+    border-radius: var(--radius-lg);
+  }
+
+  .media-image {
+    overflow: hidden;
+  }
+
+  /* Sized to the image itself (not the box) so the radius rounds the visible
+     image corners rather than the empty letterbox around it */
+  .media-image img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: var(--radius-lg);
+  }
+
+  /* A row of individual phone screens */
+  .media-phones {
+    gap: var(--space-16);
+    padding: var(--space-32);
+    overflow: hidden;
+  }
+
+  .media-phones img {
+    display: block;
+    height: auto;
+    width: auto;
+    max-height: 100%;
+    max-width: calc((100% - 2 * var(--space-16)) / 3);
+    /* Matches the phone frame's own corner (~41px on a 375×812 export) as a
+       share of width/height, so it scales with the image and hides the
+       black export corners at any size */
+    border-radius: 11% / 5.1%;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+  }
+
+  /* Before / after pair: old Backbase screen left, redesign right */
+  .media-placeholder.media-compare {
+    container-type: inline-size;
+    height: auto;
+    align-items: flex-start;
+    gap: var(--space-24);
+    padding: var(--space-32);
+  }
+
+  .media-compare figure {
+    margin: 0;
+    width: calc((100cqw - 2 * var(--space-24)) / 3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+
+  .media-compare img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: calc((100cqw - 2 * var(--space-24)) / 3 * 0.11);
+    /* drop-shadow follows the image's transparent rounded corners */
+    filter: drop-shadow(0 8px 20px rgb(0 0 0 / 0.12));
+  }
+
+  /* Full-length variant for long scrolling screens: equal-width phones,
+     top-aligned, shown at their full height (the box grows to fit) */
+  .media-placeholder.media-phones--full {
+    container-type: inline-size;
+    height: auto;
+    align-items: flex-start;
+  }
+
+  .media-phones--full img {
+    width: calc((100cqw - 2 * var(--space-16)) / 3);
+    max-width: none;
+    max-height: none;
+    height: auto;
+    /* Radius from width only, so tall screens keep the phone's true corner */
+    border-radius: calc((100cqw - 2 * var(--space-16)) / 3 * 0.11);
+  }
+
+  /* About */
+  .about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-24);
+    margin-top: var(--space-24);
+  }
+
+  .about-statement {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    background: var(--v2-card);
+    border-radius: var(--radius-lg);
+    padding: 34px 24px;
+  }
+
+  .about-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-16);
+  }
+
+  .about-cards-grid > :global(*) {
+    min-width: 0;
+  }
+
+  /* Contact */
+  .contact-heading {
+    max-width: 900px;
+    margin-top: var(--space-48);
+  }
+
+  .contact-links {
+    display: flex;
+    gap: var(--space-8);
+    margin-top: var(--space-48);
+    padding-bottom: var(--space-80);
+  }
+
+  /* Footer */
+  .site-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-32) var(--content-padding) var(--space-48);
+  }
+
+  .site-footer a {
+    text-decoration: none;
+  }
+
+  /* Responsive — tablet */
+  @media (max-width: 1199px) {
+    .hero {
+      padding-top: 100px;
+    }
+    .hero-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-32);
+    }
+    .hero-currently {
+      width: 100%;
+    }
+    .index-sticky {
+      top: 56px;
+    }
+    .project-meta-bar {
+      display: flex;
+      justify-content: space-between;
+    }
+    .project-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-32);
+    }
+    .project-info {
+      position: static;
+      height: auto;
+    }
+    .about-layout {
+      grid-template-columns: 1fr;
+    }
+    .about-cards-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* Responsive — mobile */
+  @media (max-width: 809px) {
+    .hero {
+      height: calc(100vh - 200px);
+      min-height: 520px;
+      padding-top: 80px;
+    }
+    .hero-jump {
+      flex-direction: column;
+      gap: var(--space-24);
+    }
+    .contact-links {
+      flex-wrap: wrap;
+    }
+    .media-placeholder {
+      height: 280px;
+    }
+    .about-cards-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Simple scroll mode (IMMERSIVE_SCROLL flag off — src/config/flags.ts)
+     Plain smooth scroll: hero scrolls away normally, the case-study index
+     is a static list, and only each project's title bar stays sticky,
+     pinned directly under the fixed header.
+     ------------------------------------------------------------------ */
+  :global(html[data-scroll="simple"]) {
+    --meta-bar-top: 68px;
+  }
+
+  :global(html[data-scroll="simple"]) .hero {
+    position: relative;
+  }
+
+  :global(html[data-scroll="simple"]) .hero-headline,
+  :global(html[data-scroll="simple"]) .hero-bottom {
+    will-change: auto;
+    transition: none;
+  }
+
+  :global(html[data-scroll="simple"]) .index-sticky {
+    position: static;
+  }
+
+  /* Anchor jumps land below the fixed header instead of under it */
+  :global(html[data-scroll="simple"]) .work,
+  :global(html[data-scroll="simple"]) .project,
+  :global(html[data-scroll="simple"]) .section {
+    scroll-margin-top: var(--meta-bar-top);
+  }
+
+  @media (max-width: 809px) {
+    :global(html[data-scroll="simple"]) {
+      --meta-bar-top: 56px;
+    }
+  }
+</style>
