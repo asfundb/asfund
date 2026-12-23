@@ -6,6 +6,7 @@
     <a href="#about">Info</a>
     <a href="https://asfund.io/api/files/pbc_3332084752/hhl8qw0cevsaqj1/asfund_cv_dec_2026_wxw7au440h.pdf" target="_blank" rel="noopener">CV ↗</a>
     <a href="mailto:hello@asfund.io">Email ↗</a>
+    <a href="https://jobs.asfund.io">Login</a>
   </div>
 </header>
 
@@ -61,6 +62,17 @@
     }
     .header-links {
       gap: var(--space-16);
+    }
+  }
+
+  @media (max-width: 359px) {
+    .header-name,
+    .header-links a {
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .header-links {
+      gap: 10px;
     }
   }
 </style>
